@@ -6,7 +6,9 @@ rule:
 constraints:
   VAR:
     not:
-      regex: '^!'
+      any:
+        - regex: '^!'
+        - pattern: is.na($X)
 fix: '!any(~~VAR~~)'
 message: |
   !any(x) is better than all(!x). The former applies negation only once after

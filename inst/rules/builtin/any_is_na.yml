@@ -23,3 +23,16 @@ rule:
     - pattern: NA_complex_ %in% $ELEM
 fix: anyNA(~~ELEM~~)
 message: anyNA(x) is better than NA %in% x.
+
+---
+
+id: any_na-3
+language: r
+severity: warning
+rule:
+  any:
+    - pattern: all(!is.na($MYVAR))
+    - pattern: all(na.rm = $NARM, !is.na($MYVAR))
+    - pattern: all(!is.na($MYVAR), na.rm = $NARM)
+fix: '!anyNA(~~MYVAR~~)'
+message: '!anyNA(x) is better than all(!is.na(x)).'

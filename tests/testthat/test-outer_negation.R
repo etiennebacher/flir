@@ -13,6 +13,7 @@ test_that("outer_negation_linter skips allowed usages", {
   expect_no_lint("any(!a, b)", linter)
   expect_no_lint("any(!!a)", linter)
   expect_no_lint("any(!!!a)", linter)
+  expect_no_lint("all(!is.na(x))", linter)
   expect_no_lint("all(a, !b)", linter)
   expect_no_lint("any(a, !b, na.rm = TRUE)", linter)
   # ditto when na.rm is passed quoted
@@ -25,6 +26,7 @@ test_that("outer_negation_linter blocks simple disallowed usages", {
   not_any_msg <- "!any(x) is better than all(!x)"
 
   expect_lint("any(!x)", not_all_msg, linter)
+  expect_lint("any(!is.na(x))", not_all_msg, linter)
   expect_lint("all(!foo(x))", not_any_msg, linter)
   # TODO: I rather keep it small for now
   # # na.rm doesn't change the recommendation
